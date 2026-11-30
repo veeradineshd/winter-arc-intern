@@ -1,67 +1,90 @@
-import { useEffect } from 'react'
-import { NavLink, Route, Routes } from 'react-router-dom'
-import About from './hooks/pages/About.jsx'
-import Home from './hooks/pages/Home.jsx'
+import { useEffect, useState } from 'react'
+import { Link, Route, Routes } from 'react-router-dom'
+import './App.css'
+import SiteFooter from './components/SiteFooter.jsx'
+import SiteHeader from './components/SiteHeader.jsx'
+import About from './pages/About.jsx'
+import Contact from './pages/Contact.jsx'
+import Home from './pages/Home.jsx'
+import ProductDetails from './pages/ProductDetails.jsx'
+import Products from './pages/Products.jsx'
+import Services from './pages/Services.jsx'
 
-const App = () => {
+function NotFound() {
+  return (
+    <main className="container page">
+      <h1>Page not found</h1>
+      <p>Sorry, this page does not exist.</p>
+      <Link className="button" to="/">
+        Back to home
+      </Link>
+    </main>
+  )
+}
+
+function App() {
+  const [cartCount, setCartCount] = useState(0)
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
   useEffect(() => {
-    const previousTitle = document.title
-    document.title = 'React Demo | Frontend'
+    fetch('http://localhost:5000/api/products')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Could not load products.')
+        }
 
-    return () => {
-      document.title = previousTitle
-    }
+        return response.json()
+      })
+      .then((data) => setProducts(data))
+      .catch((fetchError) => setError(fetchError.message))
+      .finally(() => setLoading(false))
   }, [])
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-3xl space-y-8">
-        <nav aria-label="Main navigation" className="flex gap-4">
-          <NavLink
-            className={({ isActive }) =>
-              isActive
-                ? 'font-semibold text-violet-700'
-                : 'text-slate-600 hover:text-violet-700'
-            }
-            end
-            to="/"
-          >
-            Home
-          </NavLink>
-          <NavLink
-            className={({ isActive }) =>
-              isActive
-                ? 'font-semibold text-violet-700'
-                : 'text-slate-600 hover:text-violet-700'
-            }
-            to="/about"
-          >
-            About
-          </NavLink>
-        </nav>
-
-        <header className="bg-blue-700 px-4 py-2 text-right text-xl font-semibold text-white">
-          App
-        </header>
-
-        <Routes>
-          <Route element={<Home />} path="/" />
-          <Route element={<About />} path="/about" />
-          <Route
-            element={
-              <main className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h1 className="text-xl font-semibold text-slate-900">
-                  Page not found
-                </h1>
-                <NavLink className="mt-3 inline-block text-violet-700" to="/">
-                  Return home
-                </NavLink>
-              </main>
-            }
-            path="*"
-          />
-        </Routes>
-      </div>
+    <div>
+      <SiteHeader cartCount={cartCount} />
+      <Routes>
+        <Route
+          element={
+            <Home
+              error={error}
+              loading={loading}
+              onAddToCart={() => setCartCount((count) => count + 1)}
+              products={products}
+            />
+          }
+          path="/"
+        />
+        <Route
+          element={
+            <Products
+              error={error}
+              loading={loading}
+              onAddToCart={() => setCartCount((count) => count + 1)}
+              products={products}
+            />
+          }
+          path="/products"
+        />
+        <Route
+          element={
+            <ProductDetails
+              error={error}
+              loading={loading}
+              onAddToCart={() => setCartCount((count) => count + 1)}
+              products={products}
+            />
+          }
+          path="/products/:productId"
+        />
+        <Route element={<About />} path="/about" />
+        <Route element={<Services />} path="/services" />
+        <Route element={<Contact />} path="/contact" />
+        <Route element={<NotFound />} path="*" />
+      </Routes>
+      <SiteFooter />
     </div>
   )
 }
