@@ -175,6 +175,146 @@ a {
   font-size: 13px;
 }
 
+.task-page > p {
+  color: #555;
+}
+
+.task-panel,
+.task-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.task-panel {
+  margin: 24px 0 32px;
+}
+
+.task-panel h2,
+.task-results h2 {
+  margin-top: 0;
+  color: #205b40;
+}
+
+.task-form {
+  display: grid;
+  gap: 16px;
+}
+
+.task-form label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.task-form-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.task-form-actions,
+.task-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.button-secondary {
+  color: #333;
+  background: #e7e7e7;
+}
+
+.task-results {
+  margin-top: 28px;
+}
+
+.task-list {
+  display: grid;
+  gap: 14px;
+}
+
+.task-card-heading,
+.task-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.task-card h3 {
+  margin: 0;
+}
+
+.task-card p {
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+.task-card-footer {
+  color: #555;
+  font-size: 14px;
+}
+
+.task-status {
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: #eee;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.task-status-in-progress {
+  color: #795300;
+  background: #fff1c2;
+}
+
+.task-status-completed {
+  color: #205b40;
+  background: #e4eee6;
+}
+
+.task-action {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 4px;
+  color: white;
+  background: #286347;
+  cursor: pointer;
+}
+
+.task-action-delete {
+  background: #a83232;
+}
+
+.task-error {
+  color: #a32121;
+}
+
+.task-empty {
+  padding: 18px;
+  background: white;
+  border: 1px dashed #aaa;
+  color: #555;
+  text-align: center;
+}
+
 .site-footer {
   padding: 20px;
   background: #e4eee6;
@@ -190,6 +330,16 @@ a {
   .hero,
   .product-details {
     grid-template-columns: 1fr;
+  }
+
+  .task-form-options {
+    grid-template-columns: 1fr;
+  }
+
+  .task-card-heading,
+  .task-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .hero h1 {

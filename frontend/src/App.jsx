@@ -9,6 +9,7 @@ import Home from './pages/Home.jsx'
 import ProductDetails from './pages/ProductDetails.jsx'
 import Products from './pages/Products.jsx'
 import Services from './pages/Services.jsx'
+import Tasks from './pages/Tasks.jsx'
 
 function NotFound() {
   return (
@@ -82,6 +83,7 @@ function App() {
         <Route element={<About />} path="/about" />
         <Route element={<Services />} path="/services" />
         <Route element={<Contact />} path="/contact" />
+        <Route element={<Tasks />} path="/tasks" />
         <Route element={<NotFound />} path="*" />
       </Routes>
       <SiteFooter />

@@ -10,6 +10,7 @@ function SiteHeader({ cartCount }) {
           <Link to="/about">About</Link>
           <Link to="/services">Services</Link>
           <Link to="/products">Products</Link>
+          <Link to="/tasks">Tasks</Link>
           <Link to="/contact">Contact</Link>
         </nav>
         <p className="cart-count">Bag: {cartCount}</p>

@@ -8,6 +8,7 @@ const registerRouter = require('./routes/register');
 const productsRouter = require('./routes/products');
 const studentsRouter = require('./routes/students');
 const tasksRouter = require('./routes/taskroutes');
+const uploadsRouter = require('./routes/uploadRoutes');
 
 const app = express();
 const allowedOrigins = new Set(
@@ -51,6 +52,7 @@ app.use('/api/register', registerRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/students', studentsRouter);
 app.use('/api/tasks', tasksRouter);
+app.use('/api/uploads', uploadsRouter);
 
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'API route not found' });
@@ -83,6 +85,14 @@ app.use((err, req, res, next) => {
 
   if (err.type === 'entity.too.large' || err.status === 413) {
     return res.status(413).json({ error: 'Request body is too large' });
+  }
+
+  if (err.code === 'LIMIT_FILE_SIZE') {
+    return res.status(413).json({ error: 'Image must be 2 MB or smaller.' });
+  }
+
+  if (err.status === 400) {
+    return res.status(400).json({ error: err.message });
   }
 
   console.error(err);
