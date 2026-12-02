@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import TaskForm from '../components/TaskForm.jsx'
 import TaskList from '../components/TaskList.jsx'
 import api from '../services/api.js'
@@ -7,10 +8,14 @@ const emptyForm = {
   title: '',
   description: '',
   priority: 'low',
-  status: 'pending',
+  status: 'todo',
 }
 
 function getErrorMessage(error) {
+  if (error.response?.status === 401) {
+    return 'Sign in to manage your tasks.'
+  }
+
   return error.response?.data?.error || 'The task request failed. Please try again.'
 }
 
@@ -117,7 +122,12 @@ function Tasks() {
 
       <section aria-labelledby="task-list-title" className="task-results">
         <h2 id="task-list-title">All tasks ({tasks.length})</h2>
-        {error && <p className="task-error" role="alert">{error}</p>}
+        {error && (
+          <p className="task-error" role="alert">
+            {error}
+            {error.startsWith('Sign in') && <> <Link to="/login">Sign in</Link></>}
+          </p>
+        )}
         {loading ? (
           <p aria-live="polite">Loading tasks...</p>
         ) : (

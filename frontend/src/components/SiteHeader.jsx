@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-function SiteHeader({ cartCount }) {
+function SiteHeader({ cartCount, user, onLogout }) {
   return (
     <header className="site-header">
       <div className="container header-row">
@@ -12,6 +12,19 @@ function SiteHeader({ cartCount }) {
           <Link to="/products">Products</Link>
           <Link to="/tasks">Tasks</Link>
           <Link to="/contact">Contact</Link>
+          {user ? (
+            <>
+              <span>{user.name}</span>
+              <button className="auth-nav-button" onClick={onLogout} type="button">
+                Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login">Sign in</Link>
+              <Link to="/register">Register</Link>
+            </>
+          )}
         </nav>
         <p className="cart-count">Bag: {cartCount}</p>
       </div>

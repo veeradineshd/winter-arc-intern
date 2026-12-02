@@ -46,9 +46,9 @@ function TaskForm({
         <label>
           Status
           <select name="status" onChange={onChange} value={formData.status}>
-            <option value="pending">Pending</option>
+            <option value="todo">To do</option>
             <option value="in-progress">In progress</option>
-            <option value="completed">Completed</option>
+            <option value="done">Done</option>
           </select>
         </label>
       </div>

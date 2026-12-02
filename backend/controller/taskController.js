@@ -29,9 +29,9 @@ function getTaskFields(body) {
 
 function updateCompletionFields(fields) {
   if (fields.status) {
-    fields.completed = fields.status === 'completed';
+    fields.completed = fields.status === 'done';
   } else if (typeof fields.completed === 'boolean') {
-    fields.status = fields.completed ? 'completed' : 'pending';
+    fields.status = fields.completed ? 'done' : 'todo';
   }
 
   return fields;
@@ -44,12 +44,15 @@ async function createTask(req, res) {
     return res.status(400).json({ error: 'A task title is required.' });
   }
 
-  const newTask = await Task.create(updateCompletionFields(fields));
+  const newTask = await Task.create({
+    ...updateCompletionFields(fields),
+    user: req.user.userId,
+  });
   return res.status(201).json(newTask);
 }
 
 async function getAllTasks(req, res) {
-  const tasks = await Task.find().sort({ createdAt: -1 });
+  const tasks = await Task.find({ user: req.user.userId }).sort({ createdAt: -1 });
   return res.json(tasks);
 }
 
@@ -58,7 +61,7 @@ async function getTaskById(req, res) {
     return res.status(400).json({ error: 'Invalid task ID.' });
   }
 
-  const task = await Task.findById(req.params.id);
+  const task = await Task.findOne({ _id: req.params.id, user: req.user.userId });
   if (!task) {
     return res.status(404).json({ error: 'Task not found.' });
   }
@@ -77,7 +80,7 @@ async function updateTask(req, res) {
   }
 
   const updatedTask = await Task.findByIdAndUpdate(
-    req.params.id,
+    { _id: req.params.id, user: req.user.userId },
     updateCompletionFields(fields),
     {
       new: true,
@@ -97,7 +100,10 @@ async function deleteTask(req, res) {
     return res.status(400).json({ error: 'Invalid task ID.' });
   }
 
-  const deletedTask = await Task.findByIdAndDelete(req.params.id);
+  const deletedTask = await Task.findOneAndDelete({
+    _id: req.params.id,
+    user: req.user.userId,
+  });
   if (!deletedTask) {
     return res.status(404).json({ error: 'Task not found.' });
   }

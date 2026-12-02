@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
 import './App.css'
+import Auth from './pages/Auth.jsx'
 import SiteFooter from './components/SiteFooter.jsx'
 import SiteHeader from './components/SiteHeader.jsx'
 import About from './pages/About.jsx'
@@ -10,6 +11,7 @@ import ProductDetails from './pages/ProductDetails.jsx'
 import Products from './pages/Products.jsx'
 import Services from './pages/Services.jsx'
 import Tasks from './pages/Tasks.jsx'
+import api from './services/api.js'
 
 function NotFound() {
   return (
@@ -28,6 +30,8 @@ function App() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [user, setUser] = useState(null)
+  const [authError, setAuthError] = useState('')
 
   useEffect(() => {
     fetch('http://localhost:5000/api/products')
@@ -43,10 +47,53 @@ function App() {
       .finally(() => setLoading(false))
   }, [])
 
+  useEffect(() => {
+    const controller = new AbortController()
+    api
+      .get('/auth/me', { signal: controller.signal })
+      .then((response) => setUser(response.data.user))
+      .catch((restoreError) => {
+        if (controller.signal.aborted) {
+          return
+        }
+        if (restoreError.response?.status === 401) {
+          return
+        }
+        setAuthError('Could not restore your sign-in. Please refresh and try again.')
+      })
+
+    return () => controller.abort()
+  }, [])
+
+  const handleLogout = async () => {
+    try {
+      await api.post('/auth/logout')
+      setUser(null)
+      setAuthError('')
+    } catch {
+      setAuthError('Could not sign out. Please try again.')
+    }
+  }
+
   return (
     <div>
-      <SiteHeader cartCount={cartCount} />
+      <SiteHeader cartCount={cartCount} onLogout={handleLogout} user={user} />
+      {authError && <p className="container auth-error" role="alert">{authError}</p>}
       <Routes>
+        <Route
+          element={<Auth mode="register" onAuthenticated={(authenticatedUser) => {
+            setUser(authenticatedUser)
+            setAuthError('')
+          }} />}
+          path="/register"
+        />
+        <Route
+          element={<Auth mode="login" onAuthenticated={(authenticatedUser) => {
+            setUser(authenticatedUser)
+            setAuthError('')
+          }} />}
+          path="/login"
+        />
         <Route
           element={
             <Home

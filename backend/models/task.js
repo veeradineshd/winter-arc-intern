@@ -15,8 +15,8 @@ const taskSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['pending', 'in-progress', 'completed'],
-      default: 'pending',
+      enum: ['todo', 'in-progress', 'done'],
+      default: 'todo',
     },
     priority: {
       type: String,
@@ -29,6 +29,11 @@ const taskSchema = new mongoose.Schema(
     completed: {
       type: Boolean,
       default: false,
+    },
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
     },
   },
   { timestamps: true },

@@ -1,9 +1,12 @@
 require('dotenv').config();
 
 const { once } = require('node:events');
+const cookieParser = require('cookie-parser');
 const express = require('express');
 const mongoose = require('mongoose');
 const connectDB = require('./config/db');
+const { getJwtSecret } = require('./config/auth');
+const authRouter = require('./routes/auth');
 const registerRouter = require('./routes/register');
 const productsRouter = require('./routes/products');
 const studentsRouter = require('./routes/students');
@@ -34,6 +37,7 @@ app.use((req, res, next) => {
     res.set('Vary', 'Origin');
     res.set('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
     res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.set('Access-Control-Allow-Credentials', 'true');
   }
 
   if (req.method === 'OPTIONS') {
@@ -43,12 +47,14 @@ app.use((req, res, next) => {
   return next();
 });
 app.use(express.json({ limit: '100kb' }));
+app.use(cookieParser());
 
 app.get('/', (req, res) => {
   res.json({ message: 'Shop API is running' });
 });
 
 app.use('/api/register', registerRouter);
+app.use('/api/auth', authRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/students', studentsRouter);
 app.use('/api/tasks', tasksRouter);
@@ -105,6 +111,7 @@ async function startServer() {
     throw new Error('PORT must be a whole number between 1 and 65535.');
   }
 
+  getJwtSecret();
   await connectDB();
 
   const server = app.listen(port);
