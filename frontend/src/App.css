@@ -350,6 +350,59 @@ a {
   color: #a32121;
 }
 
+.ai-form {
+  display: grid;
+  max-width: 760px;
+  gap: 12px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.ai-form label {
+  font-weight: 600;
+}
+
+.ai-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font: inherit;
+  resize: vertical;
+}
+
+.ai-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #555;
+  font-size: 14px;
+}
+
+.ai-answer {
+  max-width: 760px;
+  margin-top: 24px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.ai-answer h2 {
+  margin-top: 0;
+  color: #205b40;
+}
+
+.ai-answer pre {
+  padding: 12px;
+  overflow-x: auto;
+  background: #f4f4f4;
+}
+
 .task-empty {
   padding: 18px;
   background: white;

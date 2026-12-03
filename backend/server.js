@@ -12,6 +12,7 @@ const productsRouter = require('./routes/products');
 const studentsRouter = require('./routes/students');
 const tasksRouter = require('./routes/taskroutes');
 const uploadsRouter = require('./routes/uploadRoutes');
+const aiRouter = require('./routes/aiRoutes');
 
 const app = express();
 const allowedOrigins = new Set(
@@ -59,6 +60,7 @@ app.use('/api/products', productsRouter);
 app.use('/api/students', studentsRouter);
 app.use('/api/tasks', tasksRouter);
 app.use('/api/uploads', uploadsRouter);
+app.use('/api/ai', aiRouter);
 
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'API route not found' });
