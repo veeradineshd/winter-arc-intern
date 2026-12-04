@@ -1,9 +1,11 @@
 require('dotenv').config();
 
+const http = require('node:http');
 const { once } = require('node:events');
 const cookieParser = require('cookie-parser');
 const express = require('express');
 const mongoose = require('mongoose');
+const { Server } = require('socket.io');
 const connectDB = require('./config/db');
 const { getJwtSecret } = require('./config/auth');
 const authRouter = require('./routes/auth');
@@ -13,6 +15,7 @@ const studentsRouter = require('./routes/students');
 const tasksRouter = require('./routes/taskroutes');
 const uploadsRouter = require('./routes/uploadRoutes');
 const aiRouter = require('./routes/aiRoutes');
+const initializeChatSocket = require('./sockets/chatSocket');
 
 const app = express();
 const allowedOrigins = new Set(
@@ -116,10 +119,24 @@ async function startServer() {
   getJwtSecret();
   await connectDB();
 
-  const server = app.listen(port);
+  const server = http.createServer(app);
+  const io = new Server(server, {
+    cors: {
+      origin: [...allowedOrigins],
+      credentials: true,
+    },
+    allowRequest: (request, callback) => {
+      const origin = request.headers.origin;
+      callback(null, !origin || allowedOrigins.has(origin));
+    },
+  });
+  initializeChatSocket(io);
+
+  server.listen(port);
   try {
     await once(server, 'listening');
   } catch (error) {
+    io.close();
     await mongoose.disconnect();
     throw error;
   }

@@ -11,6 +11,7 @@ function SiteHeader({ cartCount, user, onLogout }) {
           <Link to="/services">Services</Link>
           <Link to="/products">Products</Link>
           <Link to="/tasks">Tasks</Link>
+          <Link to="/chat">Chat</Link>
           <Link to="/ai">AI Assistant</Link>
           <Link to="/contact">Contact</Link>
           {user ? (

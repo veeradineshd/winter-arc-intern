@@ -6,6 +6,7 @@ import SiteFooter from './components/SiteFooter.jsx'
 import SiteHeader from './components/SiteHeader.jsx'
 import About from './pages/About.jsx'
 import AIChat from './pages/AIChat.jsx'
+import Chat from './pages/Chat.jsx'
 import Contact from './pages/Contact.jsx'
 import Home from './pages/Home.jsx'
 import ProductDetails from './pages/ProductDetails.jsx'
@@ -132,6 +133,7 @@ function App() {
         <Route element={<Services />} path="/services" />
         <Route element={<Contact />} path="/contact" />
         <Route element={<Tasks />} path="/tasks" />
+        <Route element={<Chat user={user} />} path="/chat" />
         <Route element={<AIChat />} path="/ai" />
         <Route element={<NotFound />} path="*" />
       </Routes>

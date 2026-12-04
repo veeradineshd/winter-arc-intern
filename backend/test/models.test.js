@@ -4,6 +4,7 @@ const { promisify } = require('node:util');
 const { randomBytes, scrypt: scryptCallback } = require('node:crypto');
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
+const Message = require('../models/Message');
 const Task = require('../models/task');
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
@@ -90,6 +91,25 @@ test('a user schema requires name, email, and a private password field', () => {
   assert.equal(User.schema.path('password').options.select, false);
   assert.equal(user.email, 'test@example.com');
   assert.equal(user.role, 'user');
+});
+
+test('a chat message requires sender, receiver, and non-empty content', async () => {
+  const message = new Message({
+    sender: new mongoose.Types.ObjectId(),
+    receiver: new mongoose.Types.ObjectId(),
+    content: '  Hello  ',
+  });
+
+  await message.validate();
+  assert.equal(message.content, 'Hello');
+
+  const invalidMessage = new Message({ content: 'a'.repeat(2001) });
+  await assert.rejects(invalidMessage.validate(), (error) => {
+    assert.ok(error.errors.sender);
+    assert.ok(error.errors.receiver);
+    assert.ok(error.errors.content);
+    return true;
+  });
 });
 
 test('password hashes are salted and verify only the matching password', async () => {
